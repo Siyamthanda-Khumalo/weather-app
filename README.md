@@ -1,6 +1,6 @@
 # Weather App
 
-A modern weather forecast application built with React, Vite, and Tailwind CSS. Instantly check the current weather and 5-day forecast for any city, or use your current location for real-time updates.
+A modern weather forecast application built with React, Vite, and Tailwind CSS. Instantly check the current weather and 5-day forecast for any city, or use your current location for real-time update.
 
 ## Features
 
