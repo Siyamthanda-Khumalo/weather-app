@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Search, MapPin, Thermometer, Droplets, Wind, Sun, Cloud, CloudRain, CloudSnow, Zap, Gauge } from "lucide-react";
 
 const WeatherApp = () => {
@@ -9,7 +9,7 @@ const WeatherApp = () => {
   const [forecastData, setForecastData] = useState([]);
   const [error, setError] = useState("");
 
-  const apiKey = "09ecf14dbb13338f728749c366f9f264";
+  const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY;
 
   const fetchWeather = async (cityName) => {
     try {
@@ -36,10 +36,12 @@ const WeatherApp = () => {
       const weatherResponse = await fetch(
         `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=${unit}&appid=${apiKey}`
       );
+      if (!weatherResponse.ok) throw new Error("Unable to fetch weather for your location.");
       const weather = await weatherResponse.json();
       setWeatherData(weather);
       await fetchForecast(lat, lon);
     } catch (error) {
+      console.error("Error fetching weather by coords:", error);
       setError("Unable to fetch weather for your location.");
     } finally {
       setLoading(false);
@@ -51,8 +53,11 @@ const WeatherApp = () => {
       const forecastResponse = await fetch(
         `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=${unit}&appid=${apiKey}`
       );
+      if (!forecastResponse.ok) throw new Error("Failed to fetch forecast");
       const forecast = await forecastResponse.json();
-      setForecastData(forecast.list.filter((_, index) => index % 8 === 0));
+      if (forecast.list) {
+        setForecastData(forecast.list.filter((_, index) => index % 8 === 0));
+      }
     } catch (error) {
       console.error("Error fetching forecast:", error);
     }

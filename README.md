@@ -29,13 +29,20 @@ A modern weather forecast application built with React, Vite, and Tailwind CSS. 
    # or
    yarn install
    ```
-3. **Start the development server:**
+3. **Set up Environment Variables:**
+   - Create a `.env` file in the root directory.
+   - Add your OpenWeatherMap API key:
+     ```
+     VITE_OPENWEATHER_API_KEY=your_api_key_here
+     ```
+
+4. **Start the development server:**
    ```powershell
    npm run dev
    # or
    yarn dev
    ```
-4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+5. Open [http://localhost:5173](http://localhost:5173) in your browser.
 
 ## Usage
 - Enter a city name and click **Get Weather** to see the current weather and forecast.
@@ -51,7 +58,7 @@ A modern weather forecast application built with React, Vite, and Tailwind CSS. 
 - **OpenWeatherMap API**
 
 ## Configuration
-This app uses the [OpenWeatherMap API](https://openweathermap.org/api). The API key is currently hardcoded for demonstration. For production, store your API key securely (e.g., in environment variables).
+This app uses the [OpenWeatherMap API](https://openweathermap.org/api). You need to obtain an API key and configure it in the `.env` file as described in the installation steps.
 
 
 
