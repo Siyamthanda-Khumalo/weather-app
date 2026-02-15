@@ -51,7 +51,13 @@ A modern weather forecast application built with React, Vite, and Tailwind CSS. 
 - **OpenWeatherMap API**
 
 ## Configuration
-This app uses the [OpenWeatherMap API](https://openweathermap.org/api). The API key is currently hardcoded for demonstration. For production, store your API key securely (e.g., in environment variables).
+This app uses the [OpenWeatherMap API](https://openweathermap.org/api). To run the application, you need to configure your API key.
+
+1. Create a `.env` file in the root directory (you can use `.env.example` as a template).
+2. Add your OpenWeatherMap API key to the `.env` file:
+   ```
+   VITE_OPENWEATHER_API_KEY=your_api_key_here
+   ```
 
 
 
