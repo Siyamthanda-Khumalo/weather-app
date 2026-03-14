@@ -9,7 +9,7 @@ const WeatherApp = () => {
   const [forecastData, setForecastData] = useState([]);
   const [error, setError] = useState("");
 
-  const apiKey = "09ecf14dbb13338f728749c366f9f264";
+  const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
 
   const fetchWeather = async (cityName) => {
     try {
